@@ -43,6 +43,7 @@ a.course:hover,a.course:focus-visible{transform:translateY(-2px);border-color:va
 .links{display:flex;flex-wrap:wrap;gap:10px}
 a.btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
 a.btn:hover{border-color:var(--accent)}
+a.alt{align-self:center;font-size:.82rem;color:var(--muted)}
 a.btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -87,7 +88,9 @@ function course(c){
   var h='<a class="back" href="#">← Όλα τα μαθήματα</a><div class="title"><div class="ic">'+c.emoji+'</div><h1>'+esc(c.title)+'</h1></div>';
   h+='<div class="card info"><div><small>Πότε</small>'+esc(c.day)+' '+esc(c.time)+'</div><div style="grid-column:1/-1"><small>Αξιολόγηση</small>'+esc(c.assessment)+'</div></div>';
   var ls=(c.links||[]).filter(function(l){return l.url;});
-  if(ls.length){ h+='<h2>Υλικό και links</h2><div class="links">'; ls.forEach(function(l){ h+='<a class="btn'+(l.primary?' p':'')+'" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+l.icon+' '+esc(l.label)+'</a>'; }); h+='</div>'; }
+  if(ls.length){ h+='<h2>Υλικό και links</h2><div class="links">'; ls.forEach(function(l){ var isT=/^https:\/\/teams\.microsoft\.com\//.test(l.url), app=isT?l.url.replace(/^https:\/\//,"msteams://"):l.url;
+      h+='<a class="btn'+(l.primary?' p':'')+'" href="'+esc(app)+'" target="_blank" rel="noopener">'+l.icon+' '+esc(l.label)+'</a>';
+      if(isT) h+='<a class="alt" href="'+esc(l.url)+'" target="_blank" rel="noopener">ή στον browser</a>'; }); h+='</div>'; }
   h+='<h2>Πρόγραμμα διαλέξεων</h2><div class="card tw"><table><thead><tr><th>#</th><th>Ημερομηνία</th><th>Θέμα</th></tr></thead><tbody>';
   c.sessions.forEach(function(s){ var d=pd(s.date), cx=s.note==="cancelled", cls=[];
     if(cx) cls.push("cx"); else if(d<t) cls.push("past"); else if(nx && s.n===nx.n) cls.push("now");
